@@ -1,0 +1,32 @@
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
+
+.not-found {
+  display: grid;
+  place-content: center;
+  min-height: 100dvh;
+  gap: var(--space-2);
+  padding: var(--space-6);
+  text-align: center;
+}
+
+.not-found h1 {
+  font-size: 3rem;
+  line-height: 1.1;
+}
+
+.not-found p {
+  color: var(--color-text-muted);
+}
+
+.not-found a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.not-found a:hover {
+  text-decoration: underline;
+}
