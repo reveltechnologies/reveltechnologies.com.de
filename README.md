@@ -15,6 +15,7 @@ Static website structure with a blank home page (`index.html`).
 │   ├── icons/
 │   │   └── favicon.svg     # Site icon
 │   ├── images/             # Raster/vector media assets
+│   │   └── projects/       # Project icons
 │   └── js/
 │       └── main.js         # ES module entry point
 ├── pages/                  # Additional static subpages
