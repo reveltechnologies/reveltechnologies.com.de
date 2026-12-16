@@ -1,30 +1,1020 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Revel Technologies</title>
-  <meta name="description" content="" />
+  <title>Revel Technologies — Software to Revel In</title>
 
-  <!-- Open Graph / Social -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Revel Technologies" />
-  <meta property="og:description" content="" />
-  <meta property="og:url" content="https://reveltechnologies.com.de/" />
+  <!-- Google Fonts: Permanent Marker (Display) & Instrument Sans (Primary UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet" />
 
-  <!-- Icons & Manifest -->
-  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
-  <link rel="manifest" href="/site.webmanifest" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'revel-white': '#FFFFFF',
+            'revel-cream': '#FFFDB9',
+            'revel-yellow': '#FFE117',
+            'revel-dark': '#252426',
+            'revel-orange': '#F7A415',
+            'revel-blue': '#2DB6F6',
+            'revel-purple': '#C05BFF',
+            // Exact brand-book text pairings
+            'body-light': '#424242',
+            'meta-white': '#969696',
+            'meta-cream': '#98947C',
+            'body-yellow': '#454128',
+            'meta-yellow': '#958937',
+          },
+          fontFamily: {
+            marker: ['"Permanent Marker"', 'cursive'],
+            sans: ['"Instrument Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
 
-  <!-- Styles -->
-  <link rel="stylesheet" href="/assets/css/reset.css" />
-  <link rel="stylesheet" href="/assets/css/tokens.css" />
-  <link rel="stylesheet" href="/assets/css/main.css" />
+  <style>
+    /* Base typography & anti-aliasing */
+    body {
+      font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+      color: #424242;
+      background-color: #FFFFFF;
+      overflow-x: hidden;
+    }
 
-  <!-- Scripts -->
-  <script type="module" src="/assets/js/main.js"></script>
+    /* Meta label standard from brand book: 13px uppercase, 7% tracking */
+    .meta-label {
+      font-size: 13px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      line-height: 1.05;
+    }
+
+    /* Tactile brutalist-friendly card lift without breaking brand cleanliness */
+    .revel-card-shadow {
+      box-shadow: 0 6px 0 0 #252426;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .revel-card-shadow:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 0 0 #252426;
+    }
+
+    /* Project card sticker-peel pop on hover */
+    .sticker-badge {
+      transform: scale(0.75) rotate(-14deg) translateY(8px);
+      opacity: 0;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+    }
+    .project-card:hover .sticker-badge,
+    .project-card:focus-within .sticker-badge {
+      transform: scale(1) rotate(8deg) translateY(0);
+      opacity: 1;
+    }
+
+    /* Hidden face wink easter egg on Revel R logo hover */
+    .revel-logo-trigger .revel-eye {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.18s ease-in-out;
+    }
+    .revel-logo-trigger:hover .revel-eye {
+      animation: revelWink 0.55s ease-in-out;
+    }
+    @keyframes revelWink {
+      0%, 100% { transform: scaleY(1); }
+      35%, 55% { transform: scaleY(0.15); }
+    }
+
+    /* Gentle floating animations for hero collage & dark manifesto blobs */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+    @keyframes floatSlowReverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(10px) rotate(-1.5deg); }
+    }
+    .animate-float-1 { animation: floatSlow 6s ease-in-out infinite; }
+    .animate-float-2 { animation: floatSlowReverse 7.2s ease-in-out infinite; }
+    .animate-float-3 { animation: floatSlow 8.1s ease-in-out infinite 0.8s; }
+    .animate-float-4 { animation: floatSlowReverse 6.8s ease-in-out infinite 0.4s; }
+
+    /* Scroll reveal utility */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Topographic Blob SVG Pattern for Yellow Footer */
+    .topo-pattern {
+      background-image: url("data:image/svg+xml,%3Csvg width='320' height='320' viewBox='0 0 320 320' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23252426' stroke-width='1.5' opacity='0.09'%3E%3Cpath d='M38 62c22-34 74-42 104-16 30 26 12 72-18 92-30 20-74 28-96-4-22-32-12-38 10-72z'/%3E%3Cpath d='M58 76c14-20 48-24 66-8 18 16 6 44-12 56-18 12-46 16-60-4-14-20-8-24 6-44z'/%3E%3Cpath d='M195 180c32-24 88-18 102 22 14 40-18 82-62 88-44 6-72-24-70-58 2-34-2-28 30-52z'/%3E%3Cpath d='M212 200c20-14 54-10 62 14 8 24-12 48-38 52-26 4-44-14-42-34 2-20-2-18 18-32z'/%3E%3Cpath d='M210 35c18-16 52-12 62 10 10 22-8 46-32 48-24 2-44-16-42-34 2-18-6-8 12-24z'/%3E%3Cpath d='M25 225c24-18 64-10 72 18 8 28-14 54-44 52-30-2-48-24-44-44 4-20-8-8 16-26z'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 320px 320px;
+    }
+
+    /* Project filtering smooth transition */
+    .project-card.is-hidden {
+      display: none;
+    }
+  </style>
 </head>
-<body>
-  <main id="app"></main>
+<body class="antialiased selection:bg-revel-yellow selection:text-revel-dark">
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 1: STICKY NAVIGATION BAR                                      -->
+  <!-- ===================================================================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <!-- Primary Logo (Collapses to R symbol on small mobile screens) -->
+      <a href="#" class="revel-logo-trigger inline-flex items-center gap-3 py-2 px-1 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-revel-dark" aria-label="Revel Technologies Home">
+        <div class="hidden sm:flex flex-col items-end leading-none text-revel-dark select-none">
+          <span class="font-bold tracking-tight text-[19px]">REVEL</span>
+          <span class="font-bold tracking-tight text-[12px] mt-0.5">TECHNOLOGIES</span>
+        </div>
+        <!-- Revel Fluid 'R' Symbol with Hidden Face (Eye, Nose, Smile) -->
+        <svg class="w-10 h-10 text-revel-dark shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Outer fluid R + Nose/Smile sweep -->
+          <path d="M18 86C23 76 23 58 20 38C17 18 32 10 52 13C72 16 78 34 65 45C56 53 43 52 38 51C49 62 72 67 88 57C85 78 60 88 37 74" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Base anchor flare -->
+          <path d="M12 88H28L22 72L12 88Z" fill="currentColor"/>
+          <!-- Hidden Face: Oval Eye (winks on hover) -->
+          <ellipse class="revel-eye" cx="44" cy="31" rx="11" ry="4.5" transform="rotate(6 44 31)" fill="currentColor"/>
+        </svg>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-7 lg:gap-9" aria-label="Main Navigation">
+        <a href="#projects" class="text-[16px] font-medium text-revel-dark hover:opacity-70 transition-opacity">Projects</a>
+        <a href="#mods" class="text-[16px] font-medium text-revel-dark hover:opacity-70 transition-opacity">Minecraft Mods</a>
+        <a href="#manifesto" class="text-[16px] font-medium text-revel-dark hover:opacity-70 transition-opacity">Manifesto</a>
+        <a href="#community" class="text-[16px] font-medium text-revel-dark hover:opacity-70 transition-opacity">Community</a>
+        <a href="#contact" class="text-[16px] font-medium text-revel-dark hover:opacity-70 transition-opacity">Contact</a>
+      </nav>
+
+      <!-- Desktop Right CTA + Mobile Hamburger -->
+      <div class="flex items-center gap-3">
+        <a href="https://discord.gg/WE4vFTRwcV" target="_blank" rel="noopener noreferrer"
+           class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-revel-dark text-revel-yellow font-semibold text-[15px] tracking-[0.04em] hover:scale-[1.03] active:scale-[0.98] transition-transform">
+          <span>Join Discord</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false"
+                class="md:hidden p-2.5 rounded-xl bg-revel-dark text-revel-yellow focus:outline-none focus-visible:ring-2 focus-visible:ring-revel-dark">
+          <svg id="icon-open" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <svg id="icon-close" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Hamburger Drawer -->
+    <div id="mobile-drawer" class="md:hidden hidden bg-revel-white border-b-2 border-revel-dark px-6 py-6 shadow-xl">
+      <nav class="flex flex-col gap-4" aria-label="Mobile Navigation">
+        <a href="#projects" class="mobile-nav-link text-lg font-semibold text-revel-dark py-1">Projects</a>
+        <a href="#mods" class="mobile-nav-link text-lg font-semibold text-revel-dark py-1">Minecraft Mods</a>
+        <a href="#manifesto" class="mobile-nav-link text-lg font-semibold text-revel-dark py-1">Manifesto</a>
+        <a href="#community" class="mobile-nav-link text-lg font-semibold text-revel-dark py-1">Community</a>
+        <a href="#contact" class="mobile-nav-link text-lg font-semibold text-revel-dark py-1">Contact</a>
+        <a href="https://discord.gg/WE4vFTRwcV" target="_blank" rel="noopener noreferrer"
+           class="mt-2 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-revel-dark text-revel-yellow font-semibold text-[16px]">
+          Join Discord
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================== -->
+    <!-- SECTION 2: FULL-BLEED EDITORIAL HERO                                  -->
+    <!-- ===================================================================== -->
+    <section class="relative bg-revel-yellow min-h-[92vh] pt-28 pb-16 lg:pt-32 lg:pb-24 overflow-hidden flex items-center">
+      <!-- Cropped Outlined Blue Star (Top-Left Edge) -->
+      <svg class="pointer-events-none absolute -top-12 -left-12 w-44 h-44 sm:w-56 sm:h-56 text-revel-blue" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <path vector-effect="non-scaling-stroke" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"
+              d="M104 16L121 72L182 54L138 102L184 148L124 134L108 188L84 134L22 146L66 98L28 46L86 70L104 16Z"/>
+      </svg>
+
+      <!-- Cropped Outlined Purple Star (Bottom-Right Edge) -->
+      <svg class="pointer-events-none absolute -bottom-16 -right-14 w-56 h-56 sm:w-72 sm:h-72 text-revel-purple" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <path vector-effect="non-scaling-stroke" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"
+              d="M96 14L118 68L178 44L140 96L186 138L126 132L114 188L84 138L28 158L62 104L18 62L78 72L96 14Z"/>
+      </svg>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          <!-- Left Editorial Column -->
+          <div class="lg:col-span-7 text-left">
+            <p class="meta-label text-meta-yellow mb-4">INDEPENDENT SOFTWARE &amp; GAME STUDIO</p>
+            <h1 class="font-marker text-revel-dark text-[clamp(3.2rem,8.5vw,7.2rem)] leading-[0.92] tracking-tight mb-6">
+              SOFTWARE TO REVEL IN.
+            </h1>
+            <p class="text-body-yellow text-[18px] leading-[1.45] max-w-xl mb-9 text-left">
+              We build games and everyday apps that respect your time, your device, and your privacy. Free to use—no ads, no paywalls, no data brokers.
+            </p>
+            <div class="flex flex-wrap items-center gap-4">
+              <a href="#projects"
+                 class="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-revel-dark text-revel-yellow font-semibold text-[16px] tracking-[0.04em] hover:scale-[1.03] active:scale-[0.98] transition-transform">
+                <span>Explore Projects</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+              </a>
+              <a href="https://reveltechnologies.com.de/subscribe" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 px-7 py-4 rounded-full border-2 border-revel-dark text-revel-dark font-semibold text-[16px] tracking-[0.04em] hover:bg-revel-dark hover:text-revel-yellow transition-colors">
+                <span>Join Closed Beta</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Visual Column: Large Organic Cream Blob Framing Interactive 4-App Collage -->
+          <div class="lg:col-span-5 relative flex items-center justify-center py-6">
+            <!-- Organic Cream Blob Backdrop -->
+            <svg class="w-full max-w-[460px] h-auto text-revel-cream drop-shadow-none" viewBox="0 0 460 440" fill="none" aria-hidden="true">
+              <path fill="currentColor"
+                    d="M366 58C425 103 458 184 438 258C418 332 346 399 262 418C178 437 82 408 38 340C-6 272 2 165 56 96C110 27 209 -4 287 15C322 23 343 40 366 58Z"/>
+            </svg>
+
+            <!-- Floating 4-App Editorial Collage inside the Cream Blob -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="grid grid-cols-2 gap-4 sm:gap-5 w-[82%] max-w-[340px]">
+                <!-- App 1 Tile -->
+                <a href="#project-cartographer" class="animate-float-1 group bg-revel-white border-2 border-revel-dark rounded-2xl p-3 revel-card-shadow flex flex-col items-start gap-2.5">
+                  <div class="w-full aspect-square rounded-xl overflow-hidden bg-revel-cream border border-revel-dark/10 flex items-center justify-center">
+                    <img src="https://reveltechnologies.com.de/assets/images/projects/cartographer.jpg" alt="Cartographer"
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                         onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                    <div class="hidden w-full h-full flex flex-col items-center justify-center bg-revel-orange/20 text-revel-dark font-bold text-2xl">C</div>
+                  </div>
+                  <div class="w-full">
+                    <span class="block text-[11px] font-semibold uppercase tracking-[0.07em] text-revel-orange">Game</span>
+                    <span class="block text-[14px] font-bold text-revel-dark truncate">Cartographer</span>
+                  </div>
+                </a>
+
+                <!-- App 2 Tile -->
+                <a href="#project-minimizer" class="animate-float-2 mt-6 group bg-revel-white border-2 border-revel-dark rounded-2xl p-3 revel-card-shadow flex flex-col items-start gap-2.5">
+                  <div class="w-full aspect-square rounded-xl overflow-hidden bg-revel-cream border border-revel-dark/10 flex items-center justify-center">
+                    <img src="https://reveltechnologies.com.de/assets/images/projects/filesizeminimizer.jpg" alt="File Size Minimizer"
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                         onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                    <div class="hidden w-full h-full flex flex-col items-center justify-center bg-revel-blue/20 text-revel-dark font-bold text-2xl">FM</div>
+                  </div>
+                  <div class="w-full">
+                    <span class="block text-[11px] font-semibold uppercase tracking-[0.07em] text-revel-blue">Utility</span>
+                    <span class="block text-[14px] font-bold text-revel-dark truncate">File Size Minimizer</span>
+                  </div>
+                </a>
+
+                <!-- App 3 Tile -->
+                <a href="#project-recorder" class="animate-float-3 -mt-4 group bg-revel-white border-2 border-revel-dark rounded-2xl p-3 revel-card-shadow flex flex-col items-start gap-2.5">
+                  <div class="w-full aspect-square rounded-xl overflow-hidden bg-revel-cream border border-revel-dark/10 flex items-center justify-center">
+                    <img src="https://reveltechnologies.com.de/assets/images/projects/revelscreenrecorder.jpg" alt="Revel Screen Recorder"
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                         onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                    <div class="hidden w-full h-full flex flex-col items-center justify-center bg-revel-purple/20 text-revel-dark font-bold text-2xl">SR</div>
+                  </div>
+                  <div class="w-full">
+                    <span class="block text-[11px] font-semibold uppercase tracking-[0.07em] text-revel-purple">Utility</span>
+                    <span class="block text-[14px] font-bold text-revel-dark truncate">Screen Recorder</span>
+                  </div>
+                </a>
+
+                <!-- App 4 Tile -->
+                <a href="#project-space" class="animate-float-4 mt-2 group bg-revel-white border-2 border-revel-dark rounded-2xl p-3 revel-card-shadow flex flex-col items-start gap-2.5">
+                  <div class="w-full aspect-square rounded-xl overflow-hidden bg-revel-cream border border-revel-dark/10 flex items-center justify-center">
+                    <img src="https://reveltechnologies.com.de/assets/images/projects/spacecolonizationidle.jpg" alt="Space Colonization: Idle"
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                         onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                    <div class="hidden w-full h-full flex flex-col items-center justify-center bg-revel-orange/20 text-revel-dark font-bold text-2xl">SC</div>
+                  </div>
+                  <div class="w-full">
+                    <span class="block text-[11px] font-semibold uppercase tracking-[0.07em] text-revel-orange">Game</span>
+                    <span class="block text-[14px] font-bold text-revel-dark truncate">Space Colonization</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 3: RELEASED PROJECTS SHOWCASE (#projects)                     -->
+    <!-- ===================================================================== -->
+    <section id="projects" class="bg-revel-white py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <!-- Section Header + Interactive Filter Pills -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+          <div class="text-left">
+            <p class="meta-label text-meta-white mb-3">01 / WHAT WE MAKE</p>
+            <h2 class="font-marker text-revel-dark text-[clamp(2.4rem,5vw,4rem)] leading-none">
+              OUR PROJECTS
+            </h2>
+          </div>
+
+          <!-- Filter Pills -->
+          <div class="inline-flex flex-wrap items-center gap-2.5" role="group" aria-label="Filter projects by category">
+            <button type="button" data-filter="all"
+                    class="filter-btn active px-5 py-2.5 rounded-full text-[15px] font-semibold border-2 border-revel-dark bg-revel-dark text-revel-yellow transition-colors">
+              All (4)
+            </button>
+            <button type="button" data-filter="game"
+                    class="filter-btn px-5 py-2.5 rounded-full text-[15px] font-semibold border-2 border-revel-dark bg-revel-white text-revel-dark hover:bg-revel-cream transition-colors">
+              Games
+            </button>
+            <button type="button" data-filter="utility"
+                    class="filter-btn px-5 py-2.5 rounded-full text-[15px] font-semibold border-2 border-revel-dark bg-revel-white text-revel-dark hover:bg-revel-cream transition-colors">
+              Utilities
+            </button>
+          </div>
+        </div>
+
+        <!-- Alternating 2-Column Editorial Project Cards -->
+        <div class="space-y-12 lg:space-y-16">
+
+          <!-- PROJECT 1: CARTOGRAPHER -->
+          <article id="project-cartographer" data-category="game"
+                   class="project-card reveal relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-revel-white border-2 border-revel-dark rounded-3xl p-6 sm:p-8 lg:p-10 revel-card-shadow">
+            <!-- Popping Sticker Symbol on Hover -->
+            <div class="sticker-badge pointer-events-none absolute -top-6 -right-4 sm:-right-6 z-20" aria-hidden="true">
+              <svg class="w-16 h-16" viewBox="0 0 110 110" fill="none">
+                <path d="M23 91C28 81 28 63 25 43C22 23 37 15 57 18C77 21 83 39 70 50C61 58 48 57 43 56C54 67 77 72 93 62C90 83 65 93 42 79" stroke="#FFE117" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M23 91C28 81 28 63 25 43C22 23 37 15 57 18C77 21 83 39 70 50C61 58 48 57 43 56C54 67 77 72 93 62C90 83 65 93 42 79" stroke="#252426" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                <ellipse cx="49" cy="36" rx="10" ry="4.2" transform="rotate(6 49 36)" fill="#252426"/>
+              </svg>
+            </div>
+
+            <!-- Visual Stage (Left) -->
+            <div class="lg:col-span-5 relative bg-revel-cream rounded-2xl p-8 sm:p-10 flex items-center justify-center overflow-hidden min-h-[260px]">
+              <!-- Accent Orange Star (Cropped) -->
+              <svg class="pointer-events-none absolute -top-8 -left-8 w-32 h-32 text-revel-orange opacity-90" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true">
+                <path d="M104 16L121 72L182 54L138 102L184 148L124 134L108 188L84 134L22 146L66 98L28 46L86 70L104 16Z"/>
+              </svg>
+              <div class="relative z-10 w-40 h-40 sm:w-48 sm:h-48 rounded-3xl overflow-hidden border-2 border-revel-dark bg-revel-white shadow-md">
+                <img src="https://reveltechnologies.com.de/assets/images/projects/cartographer.jpg" alt="Cartographer app icon"
+                     class="w-full h-full object-cover"
+                     onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                <div class="hidden w-full h-full flex flex-col items-center justify-center bg-revel-orange/15 text-revel-dark p-4 text-center">
+                  <span class="font-marker text-4xl">C</span>
+                  <span class="text-xs font-semibold uppercase tracking-wider mt-1">Cartographer</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Editorial Details (Right) -->
+            <div class="lg:col-span-7 text-left">
+              <div class="flex flex-wrap items-center gap-2.5 mb-4">
+                <span class="px-3.5 py-1 rounded-full bg-revel-orange text-revel-dark font-semibold text-[12px] uppercase tracking-[0.07em]">Game</span>
+                <span class="px-3.5 py-1 rounded-full bg-revel-cream text-revel-dark border border-revel-dark/20 font-medium text-[12px] uppercase tracking-[0.07em]">Closed Beta</span>
+              </div>
+              <h3 class="text-[32px] font-medium text-revel-dark leading-[1.2] mb-3">Cartographer</h3>
+              <p class="text-[18px] text-body-light leading-[1.45] mb-8 max-w-xl">
+                Build and rule a hand-inked medieval kingdom on living weathered parchment.
+              </p>
+              <div class="flex flex-wrap items-center gap-3.5">
+                <a href="https://play.google.com/store/apps/details?id=com.reveltechnologies.cartographer" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-revel-dark text-revel-yellow font-semibold text-[15px] tracking-[0.04em] hover:scale-[1.03] transition-transform">
+                  <span>Join on Android</span>
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                </a>
+                <a href="https://play.google.com/apps/testing/com.reveltechnologies.cartographer" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border-2 border-revel-dark text-revel-dark font-semibold text-[15px] tracking-[0.04em] hover:bg-revel-cream transition-colors">
+                  <span>Join on the Web</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 2: FILE SIZE MINIMIZER (Alternating: Visual Right on Desktop) -->
+          <article id="project-minimizer" data-category="utility"
+                   class="project-card reveal relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-revel-white border-2 border-revel-dark rounded-3xl p-6 sm:p-8 lg:p-10 revel-card-shadow">
+            <!-- Popping Sticker Symbol on Hover -->
+            <div class="sticker-badge pointer-events-none absolute -top-6 -left-4 sm:-left-6 z-20" aria-hidden="true">
+              <svg class="w-16 h-16" viewBox="0 0 110 110" fill="none">
+                <path d="M23 91C28 81 28 63 25 43C22 23 37 15 57 18C77 21 83 39 70 50C61 58 48 57 43 56C54 67 77 72 93 62C90 83 65 93 42 79" stroke="#2DB6F6" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M23 91C28 81 28 63 25 43C22 23 37 15 57 18C77 21 83 39 70 50C61 58 48 57 43 56C54 67 77 72 93 62C90 83 65 93 42 79" stroke="#252426" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                <ellipse cx="49" cy="36" rx="10" ry="4.2" transform="rotate(6 49 36)" fill="#252426"/>
+              </svg>
+            </div>
+
+            <!-- Editorial Details (Left on Desktop) -->
+            <div class="lg:col-span-7 order-2 lg:order-1 text-left">
+              <div class="flex flex-wrap items-center gap-2.5 mb-4">
+                <span class="px-3.5 py-1 rounded-full bg-revel-blue text-revel-dark font-semibold text-[12px] uppercase tracking-[0.07em]">Utility</span>
+                <span class="px-3.5 py-1 rounded-full bg-revel-cream text-revel-dark border border-revel-dark/20 font-medium text-[12px] uppercase tracking-[0.07em]">Closed Beta</span>
+              </div>
+              <h3 class="text-[32px] font-medium text-revel-dark leading-[1.2] mb-3">File Size Minimizer</h3>
+              <p class="text-[18px] text-body-light leading-[1.45] mb-8 max-w-xl">
+                Compress images, videos, PDFs instantly while keeping quality.
+              </p>
+              <div class="flex flex-wrap items-center gap-3.5">
+                <a href="https://play.google.com/store/apps/details?id=com.reveltechnologies.filesizeminimizer" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-revel-dark text-revel-yellow font-semibold text-[15px] tracking-[0.04em] hover:scale-[1.03] transition-transform">
+                  <span>Join on Android</span>
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                </a>
+                <a href="https://play.google.com/apps/testing/com.reveltechnologies.filesizeminimizer" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border-2 border-revel-dark text-revel-dark font-semibold text-[15px] tracking-[0.04em] hover:bg-revel-cream transition-colors">
+                  <span>Join on the Web</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Visual Stage (Right on Desktop) -->
+            <div class="lg:col-span-5 order-1 lg:order-2 relative bg-revel-cream rounded-2xl p-8 sm:p-10 flex items-center justify-center overflow-hidden min-h-[260px]">
+              <!-- Accent Blue Outlined Blob (Cropped) -->
+              <svg class="pointer-events-none absolute -bottom-10 -right-10 w-44 h-44 text-revel-blue" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+                <path vector-effect="non-scaling-stroke" stroke="currentColor" stroke-width="2.5"
+                      d="M158 46C184 74 190 124 166 154C142 184 88 192 52 168C16 144 6 88 32 52C58 16 132 18 158 46Z"/>
+              </svg>
+              <div class="relative z-10 w-40 h-40 sm:w-48 sm:h-48 rounded-3xl overflow-hidden border-2 border-revel-dark bg-revel-white shadow-md">
+                <img src="https://reveltechnologies.com.de/assets/images/projects/filesizeminimizer.jpg" alt="File Size Minimizer app icon"
+                     class="w-full h-full object-cover"
+                     onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                <div class="hidden w-full h-full flex flex-col items-center justify-center bg-revel-blue/15 text-revel-dark p-4 text-center">
+                  <span class="font-marker text-4xl">FM</span>
+                  <span class="text-xs font-semibold uppercase tracking-wider mt-1">File Minimizer</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 3: REVEL SCREEN RECORDER -->
+          <article id="project-recorder" data-category="utility"
+                   class="project-card reveal relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-revel-white border-2 border-revel-dark rounded-3xl p-6 sm:p-8 lg:p-10 revel-card-shadow">
+            <!-- Popping Sticker Symbol on Hover -->
+            <div class="sticker-badge pointer-events-none absolute -top-6 -right-4 sm:-right-6 z-20" aria-hidden="true">
+              <svg class="w-16 h-16" viewBox="0 0 110 110" fill="none">
+                <path d="M23 91C28 81 28 63 25 43C22 23 37 15 57 18C77 21 83 39 70 50C61 58 48 57 43 56C54 67 77 72 93 62C90 83 65 93 42 79" stroke="#C05BFF" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M23 91C28 81 28 63 25 43C22 23 37 15 57 18C77 21 83 39 70 50C61 58 48 57 43 56C54 67 77 72 93 62C90 83 65 93 42 79" stroke="#252426" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                <ellipse cx="49" cy="36" rx="10" ry="4.2" transform="rotate(6 49 36)" fill="#252426"/>
+              </svg>
+            </div>
+
+            <!-- Visual Stage (Left) -->
+            <div class="lg:col-span-5 relative bg-revel-cream rounded-2xl p-8 sm:p-10 flex items-center justify-center overflow-hidden min-h-[260px]">
+              <!-- Accent Purple Outlined Star (Cropped) -->
+              <svg class="pointer-events-none absolute -bottom-10 -left-10 w-36 h-36 text-revel-purple" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+                <path vector-effect="non-scaling-stroke" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"
+                      d="M96 14L118 68L178 44L140 96L186 138L126 132L114 188L84 138L28 158L62 104L18 62L78 72L96 14Z"/>
+              </svg>
+              <div class="relative z-10 w-40 h-40 sm:w-48 sm:h-48 rounded-3xl overflow-hidden border-2 border-revel-dark bg-revel-white shadow-md">
+                <img src="https://reveltechnologies.com.de/assets/images/projects/revelscreenrecorder.jpg" alt="Revel Screen Recorder app icon"
+                     class="w-full h-full object-cover"
+                     onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                <div class="hidden w-full h-full flex flex-col items-center justify-center bg-revel-purple/15 text-revel-dark p-4 text-center">
+                  <span class="font-marker text-4xl">SR</span>
+                  <span class="text-xs font-semibold uppercase tracking-wider mt-1">Screen Recorder</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Editorial Details (Right) -->
+            <div class="lg:col-span-7 text-left">
+              <div class="flex flex-wrap items-center gap-2.5 mb-4">
+                <span class="px-3.5 py-1 rounded-full bg-revel-purple text-revel-white font-semibold text-[12px] uppercase tracking-[0.07em]">Utility</span>
+                <span class="px-3.5 py-1 rounded-full bg-revel-cream text-revel-dark border border-revel-dark/20 font-medium text-[12px] uppercase tracking-[0.07em]">Closed Beta</span>
+              </div>
+              <h3 class="text-[32px] font-medium text-revel-dark leading-[1.2] mb-3">Revel Screen Recorder</h3>
+              <p class="text-[18px] text-body-light leading-[1.45] mb-8 max-w-xl">
+                Screen recorder with mic audio, floating controls, and no watermarks.
+              </p>
+              <div class="flex flex-wrap items-center gap-3.5">
+                <a href="https://play.google.com/store/apps/details?id=net.reveltechnologies.revelscreenrecorder" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-revel-dark text-revel-yellow font-semibold text-[15px] tracking-[0.04em] hover:scale-[1.03] transition-transform">
+                  <span>Join on Android</span>
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                </a>
+                <a href="https://play.google.com/apps/testing/net.reveltechnologies.revelscreenrecorder" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border-2 border-revel-dark text-revel-dark font-semibold text-[15px] tracking-[0.04em] hover:bg-revel-cream transition-colors">
+                  <span>Join on the Web</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 4: SPACE COLONIZATION: IDLE (Alternating: Visual Right on Desktop) -->
+          <article id="project-space" data-category="game"
+                   class="project-card reveal relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-revel-white border-2 border-revel-dark rounded-3xl p-6 sm:p-8 lg:p-10 revel-card-shadow">
+            <!-- Popping Sticker Symbol on Hover -->
+            <div class="sticker-badge pointer-events-none absolute -top-6 -left-4 sm:-left-6 z-20" aria-hidden="true">
+              <svg class="w-16 h-16" viewBox="0 0 110 110" fill="none">
+                <path d="M23 91C28 81 28 63 25 43C22 23 37 15 57 18C77 21 83 39 70 50C61 58 48 57 43 56C54 67 77 72 93 62C90 83 65 93 42 79" stroke="#F7A415" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M23 91C28 81 28 63 25 43C22 23 37 15 57 18C77 21 83 39 70 50C61 58 48 57 43 56C54 67 77 72 93 62C90 83 65 93 42 79" stroke="#252426" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                <ellipse cx="49" cy="36" rx="10" ry="4.2" transform="rotate(6 49 36)" fill="#252426"/>
+              </svg>
+            </div>
+
+            <!-- Editorial Details (Left on Desktop) -->
+            <div class="lg:col-span-7 order-2 lg:order-1 text-left">
+              <div class="flex flex-wrap items-center gap-2.5 mb-4">
+                <span class="px-3.5 py-1 rounded-full bg-revel-orange text-revel-dark font-semibold text-[12px] uppercase tracking-[0.07em]">Game</span>
+                <span class="px-3.5 py-1 rounded-full bg-revel-cream text-revel-dark border border-revel-dark/20 font-medium text-[12px] uppercase tracking-[0.07em]">Closed Beta</span>
+              </div>
+              <h3 class="text-[32px] font-medium text-revel-dark leading-[1.2] mb-3">Space Colonization: Idle</h3>
+              <p class="text-[18px] text-body-light leading-[1.45] mb-8 max-w-xl">
+                Build 3D hexagonal colonies across alien planets in this offline idle game.
+              </p>
+              <div class="flex flex-wrap items-center gap-3.5">
+                <a href="https://play.google.com/store/apps/details?id=net.reveltechnologies.spacecolonizationidle" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-revel-dark text-revel-yellow font-semibold text-[15px] tracking-[0.04em] hover:scale-[1.03] transition-transform">
+                  <span>Join on Android</span>
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                </a>
+                <a href="https://play.google.com/apps/testing/net.reveltechnologies.spacecolonizationidle" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border-2 border-revel-dark text-revel-dark font-semibold text-[15px] tracking-[0.04em] hover:bg-revel-cream transition-colors">
+                  <span>Join on the Web</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Visual Stage (Right on Desktop) -->
+            <div class="lg:col-span-5 order-1 lg:order-2 relative bg-revel-cream rounded-2xl p-8 sm:p-10 flex items-center justify-center overflow-hidden min-h-[260px]">
+              <!-- Accent Orange Filled Star (Cropped) -->
+              <svg class="pointer-events-none absolute -top-10 -right-10 w-36 h-36 text-revel-orange opacity-85" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true">
+                <path d="M104 16L121 72L182 54L138 102L184 148L124 134L108 188L84 134L22 146L66 98L28 46L86 70L104 16Z"/>
+              </svg>
+              <div class="relative z-10 w-40 h-40 sm:w-48 sm:h-48 rounded-3xl overflow-hidden border-2 border-revel-dark bg-revel-white shadow-md">
+                <img src="https://reveltechnologies.com.de/assets/images/projects/spacecolonizationidle.jpg" alt="Space Colonization: Idle app icon"
+                     class="w-full h-full object-cover"
+                     onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                <div class="hidden w-full h-full flex flex-col items-center justify-center bg-revel-orange/15 text-revel-dark p-4 text-center">
+                  <span class="font-marker text-4xl">SC</span>
+                  <span class="text-xs font-semibold uppercase tracking-wider mt-1">Space Idle</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 4: UPCOMING MINECRAFT MODS (#mods)                            -->
+    <!-- ===================================================================== -->
+    <section id="mods" class="relative bg-revel-cream py-20 lg:py-28 overflow-hidden">
+      <!-- Cropped Yellow/Orange Organic Blob along the right edge -->
+      <svg class="pointer-events-none absolute -right-24 top-1/2 -translate-y-1/2 w-80 h-80 lg:w-[440px] lg:h-[440px] text-revel-yellow opacity-90" viewBox="0 0 300 300" fill="currentColor" aria-hidden="true">
+        <path d="M238 42C278 82 292 152 266 206C240 260 174 294 114 282C54 270 8 212 14 148C20 84 78 16 146 12C184 10 212 16 238 42Z"/>
+      </svg>
+      <svg class="pointer-events-none absolute -right-12 top-1/2 -translate-y-1/2 w-64 h-64 lg:w-96 lg:h-96 text-revel-orange" viewBox="0 0 300 300" fill="none" aria-hidden="true">
+        <path vector-effect="non-scaling-stroke" stroke="currentColor" stroke-width="2.5"
+              d="M225 55C260 90 272 150 248 198C224 246 168 274 116 264C64 254 24 202 30 146C36 90 88 32 148 28C180 26 204 34 225 55Z"/>
+      </svg>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="max-w-2xl text-left mb-12 reveal">
+          <p class="meta-label text-meta-cream mb-3">02 / COMING SOON</p>
+          <h2 class="font-marker text-revel-dark text-[clamp(2.4rem,5vw,4rem)] leading-none mb-5">
+            MINECRAFT MODS
+          </h2>
+          <p class="text-[18px] text-body-light leading-[1.5]">
+            We are bringing Revel's playful, player-first philosophy to Minecraft. Our upcoming mods are currently in the forge and will launch soon on Modrinth and CurseForge.
+          </p>
+        </div>
+
+        <!-- Two Side-by-Side Platform Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mb-10 reveal">
+          <!-- Modrinth Card -->
+          <div class="bg-revel-white border-2 border-revel-dark rounded-3xl p-7 sm:p-9 revel-card-shadow text-left flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3.5 py-1.5 rounded-full bg-revel-yellow text-revel-dark font-semibold text-[12px] uppercase tracking-[0.07em] mb-5">
+                Coming Soon on Modrinth
+              </span>
+              <h3 class="text-[28px] font-medium text-revel-dark leading-[1.2] mb-2.5">Modrinth</h3>
+              <p class="text-[16px] text-body-light leading-[1.5]">
+                Open-source friendly releases &amp; fast updates built for modern modpacks and clean installs.
+              </p>
+            </div>
+          </div>
+
+          <!-- CurseForge Card -->
+          <div class="bg-revel-white border-2 border-revel-dark rounded-3xl p-7 sm:p-9 revel-card-shadow text-left flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3.5 py-1.5 rounded-full bg-revel-orange text-revel-dark font-semibold text-[12px] uppercase tracking-[0.07em] mb-5">
+                Coming Soon on CurseForge
+              </span>
+              <h3 class="text-[28px] font-medium text-revel-dark leading-[1.2] mb-2.5">CurseForge</h3>
+              <p class="text-[16px] text-body-light leading-[1.5]">
+                Easy modpack integration &amp; launcher support so you can drop our mods straight into your world.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTAs -->
+        <div class="flex flex-wrap items-center gap-4 reveal">
+          <a href="https://discord.gg/WE4vFTRwcV" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-revel-dark text-revel-yellow font-semibold text-[16px] tracking-[0.04em] hover:scale-[1.03] transition-transform">
+            <span>Get Notified on Discord</span>
+          </a>
+          <a href="https://reveltechnologies.com.de/subscribe" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-7 py-4 rounded-full border-2 border-revel-dark text-revel-dark font-semibold text-[16px] tracking-[0.04em] hover:bg-revel-white transition-colors">
+            <span>Subscribe for Release Alerts</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 5: STUDIO MANIFESTO (#manifesto)                              -->
+    <!-- ===================================================================== -->
+    <section id="manifesto" class="relative bg-revel-dark py-22 lg:py-32 overflow-hidden">
+      <!-- Slow-drifting thin-outlined multi-color Blobs strictly at edges away from text -->
+      <svg class="pointer-events-none absolute -top-20 -right-20 w-72 h-72 text-revel-yellow opacity-70 animate-float-1" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+        <path vector-effect="non-scaling-stroke" stroke="currentColor" stroke-width="2.5"
+              d="M178 38C214 68 228 128 202 172C176 216 112 230 66 204C20 178 6 112 34 66C62 20 142 8 178 38Z"/>
+      </svg>
+      <svg class="pointer-events-none absolute -bottom-24 -left-20 w-80 h-80 text-revel-purple opacity-65 animate-float-2" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+        <path vector-effect="non-scaling-stroke" stroke="currentColor" stroke-width="2.5"
+              d="M188 54C222 92 218 158 180 194C142 230 74 224 42 184C10 144 18 76 60 44C102 12 154 16 188 54Z"/>
+      </svg>
+      <svg class="pointer-events-none hidden lg:block absolute top-1/2 -right-24 w-56 h-56 text-revel-blue opacity-60 animate-float-3" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+        <path vector-effect="non-scaling-stroke" stroke="currentColor" stroke-width="2.5"
+              d="M168 44C204 72 212 132 184 174C156 216 94 222 54 192C14 162 12 96 44 56C76 16 132 16 168 44Z"/>
+      </svg>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="max-w-2xl text-left mb-14 reveal">
+          <p class="meta-label text-meta-cream mb-3">03 / WHY WE BUILD</p>
+          <h2 class="font-marker text-revel-yellow text-[clamp(2.4rem,5vw,4.2rem)] leading-none mb-5">
+            PEOPLE BEFORE PROFIT.
+          </h2>
+          <p class="text-[18px] text-revel-cream leading-[1.5]">
+            To revel means to take great joy in something. We build software that people trust, own, and enjoy—everywhere.
+          </p>
+        </div>
+
+        <!-- 2x2 Grid of 4 Value Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 reveal">
+          <div class="rounded-3xl border border-revel-cream/20 bg-revel-white/[0.03] p-7 sm:p-9 text-left hover:border-revel-yellow/60 transition-colors">
+            <span class="meta-label text-revel-yellow block mb-3">01</span>
+            <h3 class="text-[24px] font-medium text-revel-cream mb-2.5">User First</h3>
+            <p class="text-[16px] text-revel-cream/85 leading-[1.5]">
+              Built for real people tired of unfair products, dark patterns, and bloat.
+            </p>
+          </div>
+
+          <div class="rounded-3xl border border-revel-cream/20 bg-revel-white/[0.03] p-7 sm:p-9 text-left hover:border-revel-blue/60 transition-colors">
+            <span class="meta-label text-revel-blue block mb-3">02</span>
+            <h3 class="text-[24px] font-medium text-revel-cream mb-2.5">Yours to Keep</h3>
+            <p class="text-[16px] text-revel-cream/85 leading-[1.5]">
+              Free to use without locking basic features behind endless subscriptions.
+            </p>
+          </div>
+
+          <div class="rounded-3xl border border-revel-cream/20 bg-revel-white/[0.03] p-7 sm:p-9 text-left hover:border-revel-purple/60 transition-colors">
+            <span class="meta-label text-revel-purple block mb-3">03</span>
+            <h3 class="text-[24px] font-medium text-revel-cream mb-2.5">Safe &amp; Open</h3>
+            <p class="text-[16px] text-revel-cream/85 leading-[1.5]">
+              Respecting your privacy with zero invasive data collection.
+            </p>
+          </div>
+
+          <div class="rounded-3xl border border-revel-cream/20 bg-revel-white/[0.03] p-7 sm:p-9 text-left hover:border-revel-orange/60 transition-colors">
+            <span class="meta-label text-revel-orange block mb-3">04</span>
+            <h3 class="text-[24px] font-medium text-revel-cream mb-2.5">Made to Be Enjoyed</h3>
+            <p class="text-[16px] text-revel-cream/85 leading-[1.5]">
+              Whether it's a game or a file compressor, software should feel great to use.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 6: OPEN SOURCE & COMMUNITY (#community)                       -->
+    <!-- ===================================================================== -->
+    <section id="community" class="bg-revel-white py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="text-left mb-12 reveal">
+          <p class="meta-label text-meta-white mb-3">04 / HANG OUT &amp; BUILD WITH US</p>
+          <h2 class="font-marker text-revel-dark text-[clamp(2.4rem,5vw,4rem)] leading-none">
+            JOIN THE CREW
+          </h2>
+        </div>
+
+        <!-- 2-Column Bold Editorial Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mb-10 reveal">
+          <!-- GitHub Card -->
+          <div class="relative overflow-hidden bg-revel-white border-2 border-revel-dark rounded-3xl p-8 sm:p-10 revel-card-shadow text-left flex flex-col justify-between min-h-[280px]">
+            <!-- Outlined Blue Star (Cropped Top-Right) -->
+            <svg class="pointer-events-none absolute -top-10 -right-10 w-40 h-40 text-revel-blue" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+              <path vector-effect="non-scaling-stroke" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"
+                    d="M104 16L121 72L182 54L138 102L184 148L124 134L108 188L84 134L22 146L66 98L28 46L86 70L104 16Z"/>
+            </svg>
+
+            <div class="relative z-10">
+              <span class="meta-label text-revel-blue block mb-3">OPEN SOURCE</span>
+              <h3 class="text-[32px] font-medium text-revel-dark leading-[1.15] mb-3">GitHub</h3>
+              <p class="text-[16px] text-body-light leading-[1.5] max-w-md mb-8">
+                Explore our open-source projects, browse code, open issues, and build alongside us.
+              </p>
+            </div>
+            <div class="relative z-10">
+              <a href="https://github.com/reveltechnologies" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-revel-dark text-revel-yellow font-semibold text-[15px] tracking-[0.04em] hover:scale-[1.03] transition-transform">
+                <span>Visit GitHub</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Discord Card -->
+          <div class="relative overflow-hidden bg-revel-white border-2 border-revel-dark rounded-3xl p-8 sm:p-10 revel-card-shadow text-left flex flex-col justify-between min-h-[280px]">
+            <!-- Filled Purple Star (Cropped Top-Right) -->
+            <svg class="pointer-events-none absolute -top-10 -right-10 w-40 h-40 text-revel-purple opacity-90" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true">
+              <path d="M96 14L118 68L178 44L140 96L186 138L126 132L114 188L84 138L28 158L62 104L18 62L78 72L96 14Z"/>
+            </svg>
+
+            <div class="relative z-10">
+              <span class="meta-label text-revel-purple block mb-3">COMMUNITY HUB</span>
+              <h3 class="text-[32px] font-medium text-revel-dark leading-[1.15] mb-3">Discord</h3>
+              <p class="text-[16px] text-body-light leading-[1.5] max-w-md mb-8">
+                Chat with the team, grab Closed Beta keys, see dev updates, and get early Minecraft mod previews.
+              </p>
+            </div>
+            <div class="relative z-10">
+              <a href="https://discord.gg/WE4vFTRwcV" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-revel-dark text-revel-yellow font-semibold text-[15px] tracking-[0.04em] hover:scale-[1.03] transition-transform">
+                <span>Join our Discord</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact Newsletter Strip -->
+        <div class="reveal bg-revel-cream border-2 border-revel-dark rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <div class="text-left">
+            <p class="text-[20px] font-semibold text-revel-dark leading-snug">Want early Closed Beta keys and drop alerts?</p>
+            <p class="text-[15px] text-body-light mt-1">Zero spam—just new releases, beta invites, and big milestones.</p>
+          </div>
+          <a href="https://reveltechnologies.com.de/subscribe" target="_blank" rel="noopener noreferrer"
+             class="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-revel-dark text-revel-yellow font-semibold text-[15px] tracking-[0.04em] hover:scale-[1.03] transition-transform">
+            <span>Subscribe to Newsletter</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 7: CONTACT DIRECTORY & FOOTER (#contact)                      -->
+  <!-- ===================================================================== -->
+  <footer id="contact" class="relative bg-revel-yellow topo-pattern pt-20 pb-12 lg:pt-28 lg:pb-16">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <!-- Contact Header -->
+      <div class="text-left mb-12 reveal">
+        <p class="meta-label text-meta-yellow mb-3">05 / REACH OUT</p>
+        <h2 class="font-marker text-revel-dark text-[clamp(2.4rem,5vw,4rem)] leading-none">
+          SAY HELLO
+        </h2>
+      </div>
+
+      <!-- 3 Contact Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20 reveal">
+        <!-- Card 1: General & Press -->
+        <div class="bg-revel-white border-2 border-revel-dark rounded-3xl p-6 sm:p-7 revel-card-shadow text-left flex flex-col justify-between gap-5">
+          <div>
+            <span class="meta-label text-meta-white block mb-2">GENERAL &amp; PRESS</span>
+            <p class="text-[16px] text-body-light leading-[1.45] mb-4">
+              Partnerships, questions, or just saying hi.
+            </p>
+            <a href="mailto:contact@reveltechnologies.com.de" class="text-[16px] font-semibold text-revel-dark underline decoration-revel-yellow decoration-2 underline-offset-4 break-all hover:opacity-75">
+              contact@reveltechnologies.com.de
+            </a>
+          </div>
+          <div>
+            <button type="button" data-copy="contact@reveltechnologies.com.de"
+                    class="copy-email-btn inline-flex items-center gap-2 px-4 py-2 rounded-full border-2 border-revel-dark text-revel-dark font-semibold text-[13px] hover:bg-revel-cream transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy Email</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 2: Help & Support -->
+        <div class="bg-revel-white border-2 border-revel-dark rounded-3xl p-6 sm:p-7 revel-card-shadow text-left flex flex-col justify-between gap-5">
+          <div>
+            <span class="meta-label text-meta-white block mb-2">HELP &amp; SUPPORT</span>
+            <p class="text-[16px] text-body-light leading-[1.45] mb-4">
+              Need a hand with any of our apps or games?
+            </p>
+            <a href="mailto:help@reveltechnologies.com.de" class="text-[16px] font-semibold text-revel-dark underline decoration-revel-blue decoration-2 underline-offset-4 break-all hover:opacity-75">
+              help@reveltechnologies.com.de
+            </a>
+          </div>
+          <div>
+            <button type="button" data-copy="help@reveltechnologies.com.de"
+                    class="copy-email-btn inline-flex items-center gap-2 px-4 py-2 rounded-full border-2 border-revel-dark text-revel-dark font-semibold text-[13px] hover:bg-revel-cream transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy Email</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 3: Bug Reports -->
+        <div class="bg-revel-white border-2 border-revel-dark rounded-3xl p-6 sm:p-7 revel-card-shadow text-left flex flex-col justify-between gap-5">
+          <div>
+            <span class="meta-label text-meta-white block mb-2">BUG REPORTS</span>
+            <p class="text-[16px] text-body-light leading-[1.45] mb-4">
+              Spotted a glitch in our Closed Beta? Tell us so we can squash it.
+            </p>
+            <a href="mailto:bug-report@reveltechnologies.com.de" class="text-[16px] font-semibold text-revel-dark underline decoration-revel-orange decoration-2 underline-offset-4 break-all hover:opacity-75">
+              bug-report@reveltechnologies.com.de
+            </a>
+          </div>
+          <div>
+            <button type="button" data-copy="bug-report@reveltechnologies.com.de"
+                    class="copy-email-btn inline-flex items-center gap-2 px-4 py-2 rounded-full border-2 border-revel-dark text-revel-dark font-semibold text-[13px] hover:bg-revel-cream transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy Email</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Bar: Oversized Revel Short Logo + Links -->
+      <div class="border-t-2 border-revel-dark/20 pt-10 flex flex-col md:flex-row md:items-end justify-between gap-8">
+        <!-- Oversized Short Logo (R + REVEL) -->
+        <a href="#" class="revel-logo-trigger inline-flex items-center gap-4 text-revel-dark focus:outline-none">
+          <svg class="w-16 h-16 sm:w-20 sm:h-20 shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M18 86C23 76 23 58 20 38C17 18 32 10 52 13C72 16 78 34 65 45C56 53 43 52 38 51C49 62 72 67 88 57C85 78 60 88 37 74" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 88H28L22 72L12 88Z" fill="currentColor"/>
+            <ellipse class="revel-eye" cx="44" cy="31" rx="11" ry="4.5" transform="rotate(6 44 31)" fill="currentColor"/>
+          </svg>
+          <span class="font-bold tracking-tight text-4xl sm:text-5xl leading-none select-none">REVEL</span>
+        </a>
+
+        <!-- Quick Links & Copyright -->
+        <div class="flex flex-col md:items-end gap-4">
+          <div class="flex flex-wrap items-center gap-6 text-[15px] font-semibold text-revel-dark">
+            <a href="#projects" class="hover:opacity-70 transition-opacity">Projects</a>
+            <a href="https://github.com/reveltechnologies" target="_blank" rel="noopener noreferrer" class="hover:opacity-70 transition-opacity">GitHub</a>
+            <a href="https://discord.gg/WE4vFTRwcV" target="_blank" rel="noopener noreferrer" class="hover:opacity-70 transition-opacity">Discord</a>
+            <a href="https://reveltechnologies.com.de/subscribe" target="_blank" rel="noopener noreferrer" class="hover:opacity-70 transition-opacity">Newsletter</a>
+          </div>
+          <p class="text-[14px] text-body-yellow font-medium">
+            &copy; 2026 Revel Technologies
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification for One-Click Email Copy -->
+  <div id="copy-toast" role="status" aria-live="polite"
+       class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200 bg-revel-dark text-revel-yellow px-5 py-3 rounded-full font-semibold text-[14px] shadow-lg flex items-center gap-2">
+    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+    <span id="copy-toast-text">Copied!</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE JAVASCRIPT                                                -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      // 1. Sticky Navbar Scroll Transition (Transparent over Yellow Hero -> Solid White)
+      const navbar = document.getElementById('navbar');
+      function updateNavbar() {
+        if (window.scrollY > 40) {
+          navbar.classList.remove('bg-transparent');
+          navbar.classList.add('bg-revel-white', 'border-b-2', 'border-revel-dark/10', 'shadow-sm');
+        } else {
+          navbar.classList.add('bg-transparent');
+          navbar.classList.remove('bg-revel-white', 'border-b-2', 'border-revel-dark/10', 'shadow-sm');
+        }
+      }
+      window.addEventListener('scroll', updateNavbar, { passive: true });
+      updateNavbar();
+
+      // 2. Mobile Hamburger Drawer
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const iconOpen = document.getElementById('icon-open');
+      const iconClose = document.getElementById('icon-close');
+
+      function toggleMenu(forceClose = false) {
+        const isOpen = !mobileDrawer.classList.contains('hidden');
+        const shouldClose = forceClose || isOpen;
+        mobileDrawer.classList.toggle('hidden', shouldClose);
+        iconOpen.classList.toggle('hidden', !shouldClose);
+        iconClose.classList.toggle('hidden', shouldClose);
+        menuBtn.setAttribute('aria-expanded', String(!shouldClose));
+      }
+
+      menuBtn.addEventListener('click', () => toggleMenu());
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => toggleMenu(true));
+      });
+
+      // 3. Project Category Filter Pills (All / Games / Utilities)
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const projectCards = document.querySelectorAll('.project-card');
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+
+          // Update active button styling
+          filterBtns.forEach((b) => {
+            b.classList.remove('bg-revel-dark', 'text-revel-yellow');
+            b.classList.add('bg-revel-white', 'text-revel-dark');
+          });
+          btn.classList.remove('bg-revel-white', 'text-revel-dark');
+          btn.classList.add('bg-revel-dark', 'text-revel-yellow');
+
+          // Filter cards
+          projectCards.forEach((card) => {
+            const cat = card.getAttribute('data-category');
+            if (filter === 'all' || cat === filter) {
+              card.classList.remove('is-hidden');
+            } else {
+              card.classList.add('is-hidden');
+            }
+          });
+        });
+      });
+
+      // 4. One-Click Copy Email with Toast Feedback (iframe-safe execCommand fallback)
+      const toast = document.getElementById('copy-toast');
+      const toastText = document.getElementById('copy-toast-text');
+      let toastTimer = null;
+
+      function showToast(message) {
+        toastText.textContent = message;
+        toast.classList.remove('opacity-0', 'translate-y-3');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-3');
+          toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 2200);
+      }
+
+      function copyToClipboard(text) {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          showToast('Copied ' + text);
+        } catch (err) {
+          showToast('Copy failed — please copy manually');
+        } finally {
+          document.body.removeChild(tempInput);
+        }
+      }
+
+      document.querySelectorAll('.copy-email-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const email = btn.getAttribute('data-copy');
+          if (email) copyToClipboard(email);
+        });
+      });
+
+      // 5. Smooth IntersectionObserver Scroll-Reveal Animations
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+    })();
+  </script>
 </body>
 </html>
